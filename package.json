@@ -15,13 +15,13 @@
     "link-checker",
     "duplicate-finder"
   ],
-  "homepage": "https://harshitjoc.github.io/Bookmark-Manager/",
+  "homepage": "https://OWNER.github.io/REPO/",
   "bugs": {
-    "url": "https://github.com/Harshitjoc/Bookmark-Manager/issues"
+    "url": "https://github.com/OWNER/REPO/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Harshitjoc/Bookmark-Manager.git"
+    "url": "git+https://github.com/OWNER/REPO.git"
   },
   "license": "MIT",
   "author": "Bookmark Manager contributors",
@@ -94,8 +94,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "Harshitjoc",
-        "repo": "Bookmark-Manager"
+        "owner": "OWNER",
+        "repo": "REPO"
       }
     ]
   }

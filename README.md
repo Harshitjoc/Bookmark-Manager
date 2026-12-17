@@ -7,13 +7,13 @@
 **One local library for the bookmarks in every browser.**<br>
 Free, open source, for Windows. No account, and nothing leaves your computer.
 
-[![CI](https://github.com/Harshitjoc/Bookmark-Manager/actions/workflows/ci.yml/badge.svg)](https://github.com/Harshitjoc/Bookmark-Manager/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/Harshitjoc/Bookmark-Manager?display_name=tag&sort=semver)](https://github.com/Harshitjoc/Bookmark-Manager/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Harshitjoc/Bookmark-Manager/total)](https://github.com/Harshitjoc/Bookmark-Manager/releases)
-[![License: MIT](https://img.shields.io/github/license/Harshitjoc/Bookmark-Manager)](LICENSE)
-[![Website](https://github.com/Harshitjoc/Bookmark-Manager/actions/workflows/pages.yml/badge.svg)](https://harshitjoc.github.io/Bookmark-Manager/)
+[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/OWNER/REPO?display_name=tag&sort=semver)](https://github.com/OWNER/REPO/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/OWNER/REPO/total)](https://github.com/OWNER/REPO/releases)
+[![License: MIT](https://img.shields.io/github/license/OWNER/REPO)](LICENSE)
+[![Website](https://github.com/OWNER/REPO/actions/workflows/pages.yml/badge.svg)](https://OWNER.github.io/REPO/)
 
-[**Download**](https://github.com/Harshitjoc/Bookmark-Manager/releases/latest) &nbsp;|&nbsp; [Website](https://harshitjoc.github.io/Bookmark-Manager/) &nbsp;|&nbsp; [Install guide](https://harshitjoc.github.io/Bookmark-Manager/install/) &nbsp;|&nbsp; [Privacy](https://harshitjoc.github.io/Bookmark-Manager/privacy/) &nbsp;|&nbsp; [Report a problem](https://github.com/Harshitjoc/Bookmark-Manager/issues/new/choose)
+[**Download**](https://github.com/OWNER/REPO/releases/latest) &nbsp;|&nbsp; [Website](https://OWNER.github.io/REPO/) &nbsp;|&nbsp; [Install guide](https://OWNER.github.io/REPO/install/) &nbsp;|&nbsp; [Privacy](https://OWNER.github.io/REPO/privacy/) &nbsp;|&nbsp; [Report a problem](https://github.com/OWNER/REPO/issues/new/choose)
 
 </div>
 
@@ -38,7 +38,7 @@ links have stopped working.
 ## Download and install
 
 Bookmark Manager is for **64-bit Windows 10 and 11** (developed and tested on Windows 11). Download from the
-[latest release](https://github.com/Harshitjoc/Bookmark-Manager/releases/latest).
+[latest release](https://github.com/OWNER/REPO/releases/latest).
 
 | Platform | Format | File | Notes |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Replace `<version>` with the release number. Pre-releases (a version with a hyph
 Get-FileHash .\BookmarkManager-Setup-<version>-x64.exe -Algorithm SHA256
 ```
 
-The value must match the line for that file in `SHA256SUMS.txt`. More detail: the [install guide](https://harshitjoc.github.io/Bookmark-Manager/install/).
+The value must match the line for that file in `SHA256SUMS.txt`. More detail: the [install guide](https://OWNER.github.io/REPO/install/).
 
 ### System requirements
 
@@ -100,8 +100,8 @@ Uninstalling keeps that folder.
 You need [Node.js](https://nodejs.org/) 22 or newer and Git.
 
 ```
-git clone https://github.com/Harshitjoc/Bookmark-Manager.git
-cd Bookmark-Manager
+git clone https://github.com/OWNER/REPO.git
+cd REPO
 npm install
 npm start
 ```
@@ -132,14 +132,14 @@ Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Report securi
 
 ## Support
 
-- Questions and bugs: [open an issue](https://github.com/Harshitjoc/Bookmark-Manager/issues/new/choose)
-- Setup help: the [install guide](https://harshitjoc.github.io/Bookmark-Manager/install/)
+- Questions and bugs: [open an issue](https://github.com/OWNER/REPO/issues/new/choose)
+- Setup help: the [install guide](https://OWNER.github.io/REPO/install/)
 
 ## FAQ
 
 <details><summary>Does it upload my bookmarks anywhere?</summary>
 
-No. Your library is a folder on your computer. The app contacts the internet only to check the links you bookmarked (directly, and automatic checks are off until you turn them on) and to look for updates (which you can turn off). See the [privacy page](https://harshitjoc.github.io/Bookmark-Manager/privacy/).
+No. Your library is a folder on your computer. The app contacts the internet only to check the links you bookmarked (directly, and automatic checks are off until you turn them on) and to look for updates (which you can turn off). See the [privacy page](https://OWNER.github.io/REPO/privacy/).
 
 </details>
 

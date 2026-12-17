@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please report vulnerabilities privately, not in a public issue. Use GitHub's private reporting:
-[Report a vulnerability](https://github.com/Harshitjoc/Bookmark-Manager/security/advisories/new).
+[Report a vulnerability](https://github.com/OWNER/REPO/security/advisories/new).
 
 Include what you found, how to reproduce it, and what you think the impact is. You will get an acknowledgement, and
 a fix or an explanation, as soon as a maintainer can manage. This is a volunteer project, so there is no guaranteed
