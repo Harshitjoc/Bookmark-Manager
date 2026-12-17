@@ -54,7 +54,7 @@ jobs:
       - name: Validate the website
         run: npm run site:validate -- --strict
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: site-dist
 
