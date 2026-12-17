@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Save to Bookmark Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <h1>Bookmark Manager</h1>
+    <p id="status" role="status">Checking connection…</p>
+    <div id="page" hidden>
+      <p id="title" class="title"></p>
+      <p id="url" class="url"></p>
+      <label>Tags (optional, separated by commas)
+        <input id="tags" type="text" maxlength="200" autocomplete="off">
+      </label>
+      <button id="save" type="button">Save to Bookmark Manager</button>
+    </div>
+    <p id="result" role="status"></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

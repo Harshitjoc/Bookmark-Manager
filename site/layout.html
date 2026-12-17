@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta name="robots" content="{{robots}}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e171e" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bookmark Manager">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{siteUrl}}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bookmark Manager: one local library for the bookmarks in every browser, shown as index cards stamped Moved and Missing.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{description}}">
+<meta name="twitter:image" content="{{siteUrl}}/assets/og-image.png">
+<meta name="twitter:image:alt" content="Bookmark Manager: one local library for the bookmarks in every browser, shown as index cards stamped Moved and Missing.">
+<link rel="icon" href="{{root}}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{root}}assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{root}}assets/apple-touch-icon.png">
+<link rel="manifest" href="{{root}}assets/site.webmanifest">
+<script src="{{root}}assets/theme-init.js"></script>
+<link rel="stylesheet" href="{{root}}assets/styles.css">
+{{jsonld}}
+</head>
+<body data-repo="{{repo}}" data-root="{{root}}">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="{{root}}" aria-label="Bookmark Manager, home">
+      <svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="22" fill="currentColor"/><polygon points="34,20 66,20 66,75.8 50,58 34,75.8" fill="var(--paper)"/></svg>
+      <span>Bookmark Manager</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{root}}#features">Features</a>
+      <a href="{{root}}#download">Download</a>
+      <a href="{{root}}install/">Install guide</a>
+      <a href="{{root}}#faq">FAQ</a>
+      <a href="{{repoUrl}}" rel="noopener">GitHub</a>
+    </nav>
+    <button class="theme" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M21 14.5A9 9 0 0 1 9.5 3 9 9 0 1 0 21 14.5z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+{{content}}
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-title">Bookmark Manager</p>
+      <p>Free, open source, and local. Built for Windows.</p>
+    </div>
+    <nav aria-label="Project">
+      <p class="foot-title">Project</p>
+      <ul>
+        <li><a href="{{repoUrl}}" rel="noopener">Source code on GitHub</a></li>
+        <li><a href="{{releasesUrl}}" rel="noopener">All releases</a></li>
+        <li><a href="{{repoUrl}}/issues" rel="noopener">Report a problem</a></li>
+        <li><a href="{{repoUrl}}/blob/HEAD/CONTRIBUTING.md" rel="noopener">Contribute</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Learn more">
+      <p class="foot-title">Learn more</p>
+      <ul>
+        <li><a href="{{root}}install/">Install guide</a></li>
+        <li><a href="{{root}}privacy/">Privacy</a></li>
+        <li><a href="{{repoUrl}}/blob/HEAD/LICENSE" rel="noopener">MIT license</a></li>
+        <li><a href="{{repoUrl}}/security/policy" rel="noopener">Security policy</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<script src="{{root}}assets/releases.js" defer></script>
+<script src="{{root}}assets/site.js" defer></script>
+</body>
+</html>

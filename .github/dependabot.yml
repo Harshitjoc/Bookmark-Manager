@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    labels: [dependencies, ci]
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    labels: [dependencies]
+    groups:
+      electron-tooling:
+        patterns: [electron, electron-builder, electron-updater]

@@ -1,0 +1,7 @@
+{
+  "_note": "After publishing, fill in the store listing URLs (so setup can offer a true one-click install) and the extension IDs the stores assigned (so the helper trusts them).",
+  "chrome": null,
+  "edge": null,
+  "firefox": null,
+  "ids": { "chrome": null, "edge": null }
+}

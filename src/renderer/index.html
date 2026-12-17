@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookmark Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <nav id="sidebar" aria-label="Library">
+      <div class="brand">Bookmark Manager</div>
+      <div id="nav-main"></div>
+      <section>
+        <h2>Browsers</h2>
+        <div id="tree-sources"></div>
+      </section>
+      <section>
+        <div class="h2row">
+          <h2>My folders</h2>
+          <button id="folder-add" class="icon" type="button" aria-label="New folder" title="New folder">+</button>
+        </div>
+        <form id="folder-form" hidden>
+          <input id="folder-name" type="text" maxlength="80" autocomplete="off" aria-label="Folder name" placeholder="Folder name">
+          <button type="submit">Add</button>
+        </form>
+        <p id="folder-hint" class="hint" hidden></p>
+        <p id="folder-error" class="error" role="alert"></p>
+        <div id="tree-folders"></div>
+      </section>
+      <section>
+        <h2>Tags</h2>
+        <div id="tag-list"></div>
+      </section>
+      <div id="nav-bottom"></div>
+    </nav>
+
+    <main id="main">
+      <div id="notice" role="status"></div>
+
+      <section id="view-overview" hidden></section>
+
+      <section id="view-library" hidden>
+        <header class="toolbar">
+          <div class="title-row">
+            <h2 id="lib-title"></h2>
+            <div id="folder-actions"></div>
+          </div>
+          <div class="controls">
+            <input id="search" type="search" autocomplete="off" placeholder="Search titles, links, notes and tags" aria-label="Search bookmarks">
+            <label>Sort
+              <select id="sort">
+                <option value="title">Title</option>
+                <option value="domain">Website</option>
+                <option value="addedAt">Date added in browser</option>
+                <option value="firstSeenAt">Date imported</option>
+              </select>
+            </label>
+            <button id="dir" type="button" aria-label="Sort direction">A to Z</button>
+            <label>Group by
+              <select id="group">
+                <option value="none">Nothing</option>
+                <option value="browser">Browser</option>
+                <option value="domain">Website</option>
+                <option value="folder">Browser folder</option>
+              </select>
+            </label>
+          </div>
+        </header>
+        <div id="bulkbar" hidden></div>
+        <p id="count" role="status"></p>
+        <ul id="rows"></ul>
+        <button id="more" type="button" hidden>Show more</button>
+      </section>
+
+      <section id="view-health" hidden></section>
+      <section id="view-duplicates" hidden></section>
+      <section id="view-settings" hidden></section>
+    </main>
+
+    <aside id="details" hidden aria-label="Bookmark details"></aside>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

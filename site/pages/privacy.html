@@ -1,0 +1,44 @@
+<section class="page-head" aria-labelledby="page-title">
+  <div class="wrap narrow">
+    <p class="crumbs"><a href="{{root}}">Home</a> / Privacy</p>
+    <h1 id="page-title">Privacy: your bookmarks stay on your computer</h1>
+    <p class="lead">Bookmark Manager has no account, no server and no analytics. This page lists exactly what it stores, what it reads, and the few times it uses the internet.</p>
+  </div>
+</section>
+
+<div class="wrap narrow prose">
+  <section aria-labelledby="stores-title">
+    <h2 id="stores-title">What it stores</h2>
+    <p>Your library, tags, notes, backups and settings are files in a folder inside your Windows user profile. Settings shows the exact location. Nothing is stored anywhere else, and uninstalling the app keeps that folder until you delete it.</p>
+  </section>
+
+  <section aria-labelledby="reads-title">
+    <h2 id="reads-title">What it reads</h2>
+    <p>It reads the bookmark files of the browsers installed on your PC. It never writes to them, and it reads a copy of Firefox's database so the original is never opened. It does not read your history, passwords, cookies or open tabs.</p>
+  </section>
+
+  <section aria-labelledby="net-title">
+    <h2 id="net-title">When it uses the internet</h2>
+    <div class="table-scroll">
+      <table>
+        <caption class="sr-only">Every situation in which Bookmark Manager connects to the internet</caption>
+        <thead><tr><th scope="col">What</th><th scope="col">Where to</th><th scope="col">Your control</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Checking whether your links still work</th><td>The websites you bookmarked, directly from your PC. Nobody else sees the list.</td><td>Runs only when you choose Check links, unless you turn on automatic checks.</td></tr>
+          <tr><th scope="row">Looking for app updates</th><td>GitHub Releases.</td><td>Can be turned off in Settings.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>That is the complete list. The app's window cannot make web requests at all, and link checks refuse private and local addresses, so a bookmark cannot be used to probe your own network.</p>
+  </section>
+
+  <section aria-labelledby="ext-title">
+    <h2 id="ext-title">The browser extension</h2>
+    <p>The optional extension has no access to websites. It can tell the app that your bookmarks changed, without saying what changed, and it sends the address, title and tags of a page only when you press Save. It talks to the app through a helper on your own computer and opens no network port.</p>
+  </section>
+
+  <section aria-labelledby="verify-title">
+    <h2 id="verify-title">Do not take our word for it</h2>
+    <p>The code is open: <a href="{{repoUrl}}" rel="noopener">read it on GitHub</a>. The test suite includes checks that fail if the window gains access it should not have, and anyone can run <code>npm test</code>. If you find a problem, see the <a href="{{repoUrl}}/security/policy" rel="noopener">security policy</a>.</p>
+  </section>
+</div>

@@ -1,0 +1,102 @@
+{
+  "name": "bookmark-manager",
+  "version": "0.1.0",
+  "description": "Local-first bookmark manager for Windows: one searchable library for the bookmarks in every browser, with duplicate detection and link checking.",
+  "keywords": [
+    "bookmark-manager",
+    "bookmarks",
+    "chrome",
+    "edge",
+    "firefox",
+    "electron",
+    "windows",
+    "local-first",
+    "privacy",
+    "link-checker",
+    "duplicate-finder"
+  ],
+  "homepage": "https://harshitjoc.github.io/Bookmark-Manager/",
+  "bugs": {
+    "url": "https://github.com/Harshitjoc/Bookmark-Manager/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Harshitjoc/Bookmark-Manager.git"
+  },
+  "license": "MIT",
+  "author": "Bookmark Manager contributors",
+  "private": true,
+  "main": "src/main/main.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "electron .",
+    "selfcheck": "electron . --selfcheck",
+    "screenshots": "electron . --screenshots",
+    "lint": "node scripts/check-syntax.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "build:extension": "node scripts/build-extension.js",
+    "dist": "electron-builder --win --x64 --publish never",
+    "verify:artifacts": "node scripts/verify-artifacts.js",
+    "site:build": "node scripts/build-site.js",
+    "site:validate": "node scripts/validate-site.js",
+    "set-repo": "node scripts/set-repo.js"
+  },
+  "dependencies": {
+    "electron-updater": "^6.0.0"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.harshitjoc.BookmarkManager",
+    "productName": "Bookmark Manager",
+    "copyright": "Copyright © 2026 Bookmark Manager contributors",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "extension/dist/**/*",
+      "extension/key.json",
+      "extension/store.json",
+      "package.json",
+      "!**/*.test.js"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "BookmarkManager-${version}-win-${arch}-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "BookmarkManager-Setup-${version}-${arch}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Harshitjoc",
+        "repo": "Bookmark-Manager"
+      }
+    ]
+  }
+}

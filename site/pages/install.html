@@ -1,0 +1,89 @@
+<section class="page-head" aria-labelledby="page-title">
+  <div class="wrap narrow">
+    <p class="crumbs"><a href="{{root}}">Home</a> / Install guide</p>
+    <h1 id="page-title">Install Bookmark Manager on Windows</h1>
+    <p class="lead">How to install, check, and set up Bookmark Manager, add the optional browser extension, and build it from source. It takes a few minutes.</p>
+    <p><a class="btn btn-primary" href="{{root}}#download">Go to the downloads</a></p>
+  </div>
+</section>
+
+<div class="wrap narrow prose">
+  <section id="requirements" aria-labelledby="req-title">
+    <h2 id="req-title">What you need</h2>
+    <ul>
+      <li>Windows 10 or Windows 11, 64-bit. It is developed and tested on Windows 11.</li>
+      <li>Nothing else. You do not need Node.js, a database, or an account.</li>
+      <li>There are no builds for macOS, Linux or Windows on ARM yet.</li>
+    </ul>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <h2 id="install-title">Install</h2>
+    <ol>
+      <li>Download the <strong>installer (.exe)</strong> from the <a href="{{root}}#download">download section</a>.</li>
+      <li>Optional but recommended: <a href="#verify">check the download</a>.</li>
+      <li>Run it. If Windows shows <em>Windows protected your PC</em>, that is because the installer is not code-signed yet. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+      <li>The app installs for your user account without administrator rights and opens when it is done.</li>
+    </ol>
+    <p>Prefer no installer? Download the <strong>portable .zip</strong>, unzip it anywhere, and run <code>Bookmark Manager.exe</code>. The portable version does not update itself, and if you move its folder you need to run the browser extension setup again.</p>
+  </section>
+
+  <section id="verify" aria-labelledby="verify-title">
+    <h2 id="verify-title">Check that your download is genuine</h2>
+    <p>Each release includes a file called <code>SHA256SUMS.txt</code> with the expected checksum of every download. In PowerShell, in the folder where you saved the installer:</p>
+    <pre><code>Get-FileHash .\BookmarkManager-Setup-VERSION-x64.exe -Algorithm SHA256</code></pre>
+    <p>Replace VERSION with the version in the file name. The long value it prints must match the line for that file in <code>SHA256SUMS.txt</code>. If it does not match, do not run the file, and please <a href="{{repoUrl}}/issues" rel="noopener">tell us</a>.</p>
+  </section>
+
+  <section id="first-run" aria-labelledby="first-title">
+    <h2 id="first-title">First run</h2>
+    <ol>
+      <li>On the Overview, choose <strong>Scan browsers</strong>. The app lists each browser and profile it read and how many bookmarks it found.</li>
+      <li>Browse, search and organize in <strong>All bookmarks</strong>. Review overlaps in <strong>Duplicates</strong>.</li>
+      <li>Open <strong>Link health</strong> and choose <strong>Check all links</strong> to see which links still work. This is the one step that contacts websites, and it only contacts the ones you bookmarked.</li>
+      <li>In <strong>Settings</strong>, choose how often it rescans and backs up, and whether it keeps running in the system tray.</li>
+    </ol>
+    <p>Settings shows where your data is stored. Back it up, export it, or restore an earlier backup from the same screen.</p>
+  </section>
+
+  <section id="extension" aria-labelledby="ext-title">
+    <h2 id="ext-title">Optional: the browser extension (beta)</h2>
+    <p>The extension adds a Save button to your browser and makes new bookmarks show up in the app within seconds. It only ever talks to the app on your computer.</p>
+    <ol>
+      <li>In the app, open <strong>Settings</strong> and choose <strong>Set up browser extension</strong>. This connects the app to Chrome, Edge and Firefox for your user account and tests the connection.</li>
+      <li>Browsers do not let any program install an extension silently, so the last step is yours. Use the button for your browser in Settings: it opens the extensions page and copies the folder path.</li>
+      <li>In Chrome or Edge, turn on <strong>Developer mode</strong>, choose <strong>Load unpacked</strong>, paste the path, and choose the folder.</li>
+      <li>Firefox keeps an unsigned add-on only until it restarts. A permanent Firefox install needs the add-on to be signed by Mozilla.</li>
+    </ol>
+  </section>
+
+  <section id="updating" aria-labelledby="upd-title">
+    <h2 id="upd-title">Updating and removing</h2>
+    <p>The installed app can check GitHub Releases for newer versions and update itself. Turn this off in Settings if you prefer. To remove the app, uninstall it from Windows Settings under Apps. Your data folder is kept so a reinstall finds your library; delete the folder if you want everything gone.</p>
+  </section>
+
+  <section id="source" aria-labelledby="source-title">
+    <h2 id="source-title">Build from source</h2>
+    <p>You need <a href="https://nodejs.org/" rel="noopener">Node.js</a> 22 or newer and Git.</p>
+    <pre><code>git clone {{repoUrl}}.git
+cd {{repoName}}
+npm install
+npm start</code></pre>
+    <p>Useful commands:</p>
+    <pre><code>npm test           # run the test suite
+npm run lint       # check every JavaScript file parses
+npm run selfcheck  # boot the real app in a temporary folder and check it
+npm run dist       # build the Windows installer and portable zip into dist/</code></pre>
+    <p>See <a href="{{repoUrl}}/blob/HEAD/CONTRIBUTING.md" rel="noopener">CONTRIBUTING.md</a> for how to send changes.</p>
+  </section>
+
+  <section id="troubleshooting" aria-labelledby="trouble-title">
+    <h2 id="trouble-title">If something goes wrong</h2>
+    <ul>
+      <li><strong>A browser's bookmarks are missing.</strong> Close that browser and scan again, or export its bookmarks as an HTML file and import it from Settings.</li>
+      <li><strong>The extension says it is not set up.</strong> Run <strong>Set up browser extension</strong> again from Settings.</li>
+      <li><strong>Many links show Verification required or Access restricted.</strong> Some sites block automated checks. Open the link in your browser and choose I checked it, it works.</li>
+      <li><strong>Anything else.</strong> Run <code>npm run selfcheck</code> from a source checkout and <a href="{{repoUrl}}/issues/new/choose" rel="noopener">open an issue</a> with the report.</li>
+    </ul>
+  </section>
+</div>

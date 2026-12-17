@@ -1,0 +1,117 @@
+name: CI
+
+# Runs on every pull request and on pushes to the main branch. The release workflow calls it too,
+# so a release can never be built from code that has not passed the same checks.
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      skip_package:
+        description: Skip the installer build (the caller builds its own)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          # Caching needs a lock file. Commit package-lock.json to turn it on.
+          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+
+      - name: Install dependencies
+        shell: bash
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1' # the tests never start Electron
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Lint (every JavaScript file must parse)
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
+
+      - name: The committed browser extension build is current
+        run: node scripts/build-extension.js --check
+
+  site:
+    name: Website builds and validates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The site scripts use only Node itself, so there is nothing to install.
+      - name: Build the website
+        env:
+          REPO: ${{ github.repository }}
+        run: npm run site:build
+
+      - name: Validate the website
+        run: npm run site:validate
+
+  package:
+    name: Build the Windows installer
+    needs: [test, site]
+    if: ${{ !inputs.skip_package }}
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Build the installer and portable zip
+        shell: bash
+        env:
+          OWNER: ${{ github.repository_owner }}
+          REPO_FULL: ${{ github.repository }}
+        # The update feed is pointed at this repository here, so it is right even before "npm run set-repo" has been run.
+        run: npm run dist -- -c.publish.owner="$OWNER" -c.publish.repo="${REPO_FULL#*/}"
+
+      - name: Check that every expected file was produced
+        run: node scripts/verify-artifacts.js dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: |
+            dist/*.exe
+            dist/*.zip
+            dist/*.blockmap
+            dist/latest.yml
+          if-no-files-found: error
+          retention-days: 14

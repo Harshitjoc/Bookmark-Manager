@@ -1,0 +1,43 @@
+'use strict';
+const { contextBridge, ipcRenderer } = require('electron');
+const call = (channel) => (arg) => ipcRenderer.invoke(channel, arg);
+
+// Narrow, explicit surface. No generic invoke, no filesystem access.
+contextBridge.exposeInMainWorld('api', {
+  getStatus: call('storage:status'),
+  getSettings: call('settings:get'),
+  updateSettings: call('settings:update'),
+  createBackup: call('backup:create'),
+  listBackups: call('backup:list'),
+  restoreBackup: call('backup:restore'),
+  exportData: call('data:export'),
+  importFile: call('import:file'),
+  scanBrowsers: call('scan:run'),
+  query: call('lib:query'),
+  stats: call('lib:stats'),
+  facets: call('lib:facets'),
+  bulk: call('lib:bulk'),
+  createFolder: call('folders:create'),
+  renameFolder: call('folders:rename'),
+  deleteFolder: call('folders:delete'),
+  moveFolder: call('folders:move'),
+  restoreRemoved: call('lib:restore'),
+  acknowledgeHealth: call('health:acknowledge'),
+  findDuplicates: call('dup:find'),
+  mergeDuplicates: call('dup:merge'),
+  dismissDuplicates: call('dup:dismiss'),
+  healthRun: call('health:run'),
+  healthCancel: call('health:cancel'),
+  healthStatus: call('health:status'),
+  updateStatus: call('update:status'),
+  updateCheck: call('update:check'),
+  updateInstall: call('update:install'),
+  extStatus: call('ext:status'),
+  extSetup: call('ext:setup'),
+  extRemove: call('ext:remove'),
+  extShowFolder: call('ext:showFolder'),
+  extOpenPage: call('ext:openPage'),
+  extOpenStore: call('ext:openStore'),
+  libVersion: call('lib:version'),
+  openBookmark: call('open:bookmark'),
+});

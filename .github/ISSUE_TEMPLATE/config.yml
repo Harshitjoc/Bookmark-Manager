@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/Harshitjoc/Bookmark-Manager/security/advisories/new
+    about: Please do not open a public issue for a vulnerability.
+  - name: Install guide and troubleshooting
+    url: https://harshitjoc.github.io/Bookmark-Manager/install/
+    about: Most setup questions are answered here.

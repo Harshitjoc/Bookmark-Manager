@@ -1,0 +1,8 @@
+node_modules/
+dist/
+site-dist/
+selfcheck-report.json
+bookmark-discovery-report.json
+*.log
+.DS_Store
+Thumbs.db

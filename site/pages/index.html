@@ -1,0 +1,188 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title">One local library for the bookmarks in every browser</h1>
+      <p class="lead">Bookmark Manager finds the bookmarks in Chrome, Edge, Firefox and more on your Windows PC, puts them in one searchable library, and tells you which links have stopped working. Free, open source, and nothing leaves your computer.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="{{heroHref}}" id="hero-download"{{heroAttr}}>Download for Windows{{heroVersion}}</a>
+        <a class="btn btn-lg" href="{{repoUrl}}" rel="noopener">View the source on GitHub</a>
+      </div>
+      <p class="fine" id="os-note" role="status" hidden></p>
+      <p class="fine">Windows 10 or 11, 64-bit. No account needed.</p>
+    </div>
+    <div class="shelf" aria-hidden="true">
+      <div class="icard c1"><span class="src">Chrome</span><i></i><i></i><i></i><b class="ribbon"></b></div>
+      <div class="icard c2"><span class="src">Firefox</span><i></i><i></i><i></i><span class="stamp amber">Moved</span></div>
+      <div class="icard c3"><span class="src">Edge</span><i></i><i></i><i></i><span class="stamp red">Missing</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" aria-label="The short version">
+  <div class="wrap trust-grid">
+    <p><strong>Stays on your PC.</strong> Your library is a folder on your computer. No account, no cloud, no tracking.</p>
+    <p><strong>Your browsers are left alone.</strong> It only reads their bookmark files. It never edits or deletes anything in them.</p>
+    <p><strong>Open source.</strong> Read the code, run the tests, build it yourself. The license is MIT.</p>
+  </div>
+</section>
+
+<section id="features" class="section" aria-labelledby="features-title">
+  <div class="wrap">
+    <h2 id="features-title">What it does for your bookmarks</h2>
+    <p class="section-lead">Years of bookmarks end up scattered across browsers and profiles, duplicated, and quietly rotting. Bookmark Manager gathers them, tidies them, and keeps an eye on them.</p>
+
+    <div class="feature">
+      <div class="feature-text">
+        <h3>It finds your bookmarks for you</h3>
+        <p>It detects the browsers installed on your PC and every profile in each one, including Chrome's account-synced bookmarks, and imports them with their original folders. Run another scan any time and it picks up what is new, and marks what you deleted in the browser instead of silently dropping it.</p>
+      </div>
+      <figure class="spec" aria-label="Example list of sources found by a scan">
+        <ul class="spec-list">
+          <li><span>Chrome, Work profile</span><span class="tag ok">found</span></li>
+          <li><span>Edge, Personal profile</span><span class="tag ok">found</span></li>
+          <li><span>Firefox, default-release</span><span class="tag ok">found</span></li>
+          <li><span>Opera</span><span class="tag ok">found</span></li>
+        </ul>
+        <figcaption>An example. Your own browsers and profiles appear here after the first scan.</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature flip">
+      <div class="feature-text">
+        <h3>It spots duplicates and leaves the decision to you</h3>
+        <p>The same page saved twice, in different browsers, or with a tracking tag on the end is grouped together. Pages that only look similar stay separate. You pick which one to keep, and tags, notes and favorites from the others are combined into it. A merge can be undone.</p>
+      </div>
+      <figure class="spec" aria-label="Example of two bookmarks recognized as the same page">
+        <div class="spec-pair">
+          <p>https://example.com/guide?utm_source=news</p>
+          <p>http://www.example.com/guide/</p>
+        </div>
+        <p class="spec-verdict">Same page, written slightly differently.</p>
+        <figcaption>An example. Nothing is merged unless you choose to.</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature">
+      <div class="feature-text">
+        <h3>It tells you which links no longer work</h3>
+        <p>Each bookmark is checked and given one of nine plain-language states, with the reason. It is careful: a single failure never calls a link broken, busy sites are not hammered, and nothing is deleted because of a check. Links to private or local addresses are skipped.</p>
+      </div>
+      <figure class="spec" aria-label="Example link check results">
+        <ul class="spec-list">
+          <li><span>example.com/guide</span><span class="tag ok">Working</span></li>
+          <li><span>old.example.org/page</span><span class="tag warn">Redirected</span></li>
+          <li><span>shop.example.net/item</span><span class="tag wait">Not found once, will recheck</span></li>
+          <li><span>gone.example.com</span><span class="tag bad">Broken</span></li>
+        </ul>
+        <figcaption>An example of the states you will see.</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature flip">
+      <div class="feature-text">
+        <h3>It keeps everything on your computer</h3>
+        <p>There is no account and no server. The only time it contacts the internet is to check your bookmarked links, which is off until you turn it on, and to look for app updates, which you can turn off. The window itself cannot reach the internet at all.</p>
+      </div>
+      <figure class="spec" aria-label="What the app connects to">
+        <ul class="spec-list">
+          <li><span>Your bookmarks and notes</span><span class="tag ok">Stay on this PC</span></li>
+          <li><span>Link checks</span><span class="tag warn">The sites you bookmarked</span></li>
+          <li><span>App updates</span><span class="tag warn">GitHub, optional</span></li>
+          <li><span>Anything else</span><span class="tag ok">Nothing</span></li>
+        </ul>
+        <figcaption>See the <a href="{{root}}privacy/">privacy page</a> for the full list.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="more-title">And the everyday things</h3>
+    <ul class="more">
+      <li><strong>Search and organize.</strong> Search titles, addresses, notes and tags. Add tags, notes and favorites. Make your own nested folders, or browse by the browser's original folders. Sort, group and edit many bookmarks at once.</li>
+      <li><strong>Backups you do not think about.</strong> Automatic backups, safe saving that survives a crash or power cut, and one-click restore. Removed bookmarks and merges can be undone.</li>
+      <li><strong>Import and export.</strong> Export as an HTML file any browser can import, or as JSON. Import an HTML or JSON bookmarks file from any browser.</li>
+      <li><strong>Runs quietly in the background.</strong> Optionally rescans your browsers and makes backups on a schedule, from the system tray.</li>
+      <li><strong>A Save button in your browser (beta).</strong> An optional extension saves the page you are on, and makes new bookmarks appear in the app within seconds.</li>
+    </ul>
+  </div>
+</section>
+
+{{screenshots}}
+
+<section id="download" class="section alt" aria-labelledby="download-title">
+  <div class="wrap">
+    <h2 id="download-title">Download Bookmark Manager</h2>
+    <p class="section-lead">Bookmark Manager is for 64-bit Windows 10 and 11. The files below are built automatically from the open source code and published on GitHub Releases.</p>
+    <div id="downloads" class="downloads" aria-live="polite">{{downloads}}</div>
+    <div class="req-grid">
+      <div>
+        <h3>System requirements</h3>
+        <ul class="plain">
+          <li>Windows 10 or Windows 11, 64-bit (developed and tested on Windows 11).</li>
+          <li>No administrator rights needed for the installer.</li>
+          <li>Internet access only if you turn on link checks or update checks.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>About the Windows warning</h3>
+        <p>The installer is not code-signed yet, so Windows SmartScreen may warn you. <a href="{{root}}install/#verify">Verify the checksum</a> first, then choose More info and Run anyway.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quick-start" class="section" aria-labelledby="quick-title">
+  <div class="wrap">
+    <h2 id="quick-title">Get started in three steps</h2>
+    <ol class="steps">
+      <li><h3>Install it</h3><p>Run the installer. It installs for your account in a few seconds and opens the app.</p></li>
+      <li><h3>Scan your browsers</h3><p>Choose Scan browsers on the Overview. Every browser and profile it finds is imported, and you see what was found.</p></li>
+      <li><h3>Look around, then tidy up</h3><p>Open Duplicates to review what overlaps. Open Link health and run a check to see which links have gone. Turn on automatic tasks if you want it to keep up on its own.</p></li>
+    </ol>
+    <p class="after-steps">More detail, including the browser extension and troubleshooting, is in the <a href="{{root}}install/">install guide</a>.</p>
+  </div>
+</section>
+
+<section id="browsers" class="section alt" aria-labelledby="browsers-title">
+  <div class="wrap">
+    <h2 id="browsers-title">Supported browsers</h2>
+    <p class="section-lead">Bookmark Manager reads bookmark files directly, so these need no sign-in and no export step.</p>
+    <div class="table-scroll">
+      <table>
+        <caption class="sr-only">Browsers Bookmark Manager can read, and how well each has been tested</caption>
+        <thead><tr><th scope="col">Browser</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Google Chrome</th><td>Tested</td><td>All profiles, including account-synced bookmarks.</td></tr>
+          <tr><th scope="row">Microsoft Edge</th><td>Tested</td><td>All profiles.</td></tr>
+          <tr><th scope="row">Mozilla Firefox</th><td>Tested</td><td>Read from a copy of the live database, so it is always current.</td></tr>
+          <tr><th scope="row">Opera</th><td>Tested</td><td>Includes speed-dial folders where present.</td></tr>
+          <tr><th scope="row">Brave, Vivaldi, Opera GX, Chrome Beta</th><td>Not tested yet</td><td>Same bookmark format as Chrome, so they should work. Not yet confirmed on real installations.</td></tr>
+          <tr><th scope="row">Any other browser</th><td>Via a file</td><td>Export its bookmarks as an HTML file and import that file.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <h2 id="faq-title">Questions people ask</h2>
+    {{faq}}
+  </div>
+</section>
+
+<section id="community" class="section alt" aria-labelledby="community-title">
+  <div class="wrap community">
+    <div>
+      <h2 id="community-title">Built in the open</h2>
+      <p>Bookmark Manager is open source, and bug reports, ideas and pull requests are welcome. If it saves you time, a star on GitHub helps other people find it.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="{{repoUrl}}" rel="noopener">Star on GitHub <span id="star-count" class="count" hidden></span></a>
+        <a class="btn" href="{{repoUrl}}/issues/new/choose" rel="noopener">Report a problem or suggest a feature</a>
+      </div>
+    </div>
+    <ul class="plain">
+      <li><a href="{{repoUrl}}/blob/HEAD/CONTRIBUTING.md" rel="noopener">How to contribute</a> and run the tests</li>
+      <li><a href="{{repoUrl}}/security/policy" rel="noopener">Security policy</a> for reporting a vulnerability privately</li>
+      <li><a href="{{repoUrl}}/blob/HEAD/docs/RELEASING.md" rel="noopener">How releases are made</a></li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+# Controls how GitHub groups the automatically generated release notes.
+changelog:
+  exclude:
+    labels: [skip-changelog]
+    authors: [dependabot]
+  categories:
+    - title: New features
+      labels: [enhancement, feature]
+    - title: Fixes
+      labels: [bug]
+    - title: Documentation and website
+      labels: [documentation, site]
+    - title: Maintenance
+      labels: [dependencies, ci, chore]
+    - title: Other changes
+      labels: ['*']

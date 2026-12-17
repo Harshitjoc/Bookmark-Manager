@@ -1,0 +1,6 @@
+# Keep line endings identical on every platform: tests and the committed extension build compare exact bytes.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.zip binary
+*.exe binary

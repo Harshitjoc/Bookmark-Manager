@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmark Manager Companion",
+  "version": "0.1.0",
+  "description": "Save pages to your local Bookmark Manager and keep it up to date. Works only with the desktop app on this computer.",
+  "permissions": ["nativeMessaging", "bookmarks", "activeTab"],
+  "background": { "scripts": ["background.js"] },
+  "action": { "default_popup": "popup.html", "default_title": "Save to Bookmark Manager", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "browser_specific_settings": {
+    "gecko": { "id": "bookmarkmanager@local.invalid", "strict_min_version": "115.0", "data_collection_permissions": { "required": ["none"] } }
+  }
+}

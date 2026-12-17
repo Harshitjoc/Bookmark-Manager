@@ -1,0 +1,191 @@
+name: Release
+
+# To release: bump "version" in package.json, commit it to the main branch, then push a tag that matches it:
+#   git tag v1.2.3 && git push origin v1.2.3
+# A manual run of this workflow does everything except publish, as a dry run.
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two releases for the same tag at once, and never cancel one half way.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Check the tag and version
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      tag: ${{ steps.v.outputs.tag }}
+      prerelease: ${{ steps.v.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # needed to prove the tag is on the main branch
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - id: v
+        name: Work out the version and refuse a wrong or repeated release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./package.json').version")"
+          PRE=false
+          case "$VERSION" in *-*) PRE=true ;; esac
+
+          if [ "$EVENT" = "push" ]; then
+            TAG="$GITHUB_REF_NAME"
+            if [ "$TAG" != "v$VERSION" ]; then
+              echo "::error::The tag is $TAG but package.json says version $VERSION. Make them match (tag v$VERSION), then push the tag again."
+              exit 1
+            fi
+            if ! git merge-base --is-ancestor "$GITHUB_SHA" "origin/$DEFAULT_BRANCH"; then
+              echo "::error::Tag $TAG is not on the $DEFAULT_BRANCH branch. Merge the change first, then tag the merged commit."
+              exit 1
+            fi
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              echo "::error::A release for $TAG already exists. Releases are never overwritten. Use a new version number."
+              exit 1
+            fi
+          else
+            TAG="v$VERSION"
+            echo "::notice::Dry run: this builds and checks everything but publishes nothing."
+          fi
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$PRE" >> "$GITHUB_OUTPUT"
+          echo "Releasing $TAG (version $VERSION, prerelease: $PRE)"
+
+  checks:
+    name: Tests
+    needs: verify
+    uses: ./.github/workflows/ci.yml
+    with:
+      skip_package: true
+
+  build:
+    name: Build the Windows release files
+    needs: [verify, checks]
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Build the installer and portable zip
+        shell: bash
+        env:
+          OWNER: ${{ github.repository_owner }}
+          REPO_FULL: ${{ github.repository }}
+        run: npm run dist -- -c.publish.owner="$OWNER" -c.publish.repo="${REPO_FULL#*/}"
+
+      - name: Check that every expected file was produced
+        run: node scripts/verify-artifacts.js dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: |
+            dist/*.exe
+            dist/*.zip
+            dist/*.blockmap
+            dist/latest.yml
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish the GitHub release
+    # Only a real tag push publishes. A manual run stops after the build.
+    if: ${{ github.event_name == 'push' }}
+    needs: [verify, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # create the release and upload files
+      actions: write # start the website workflow afterwards
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.verify.outputs.tag }}
+      VERSION: ${{ needs.verify.outputs.version }}
+      PRERELEASE: ${{ needs.verify.outputs.prerelease }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-assets
+          path: assets
+
+      - name: Checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd assets
+          ls -l
+          sha256sum -- * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      # The release is created as a draft, filled completely, and only then made public.
+      # If anything fails before that last step, nobody ever sees an incomplete release.
+      - name: Create the draft release and upload the files
+        shell: bash
+        run: |
+          set -euo pipefail
+          FLAGS=()
+          if [ "$PRERELEASE" = "true" ]; then FLAGS+=(--prerelease); else FLAGS+=(--latest); fi
+          gh release create "$TAG" assets/* \
+            --draft --verify-tag \
+            --title "Bookmark Manager $VERSION" \
+            --notes-file .github/release-notes-header.md --generate-notes \
+            "${FLAGS[@]}"
+
+      - name: Check the draft has every file
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --json assets --jq '.assets[].name' | sort > uploaded.txt
+          (cd assets && ls -1 && echo SHA256SUMS.txt) | sort -u > expected.txt
+          diff expected.txt uploaded.txt
+
+      - name: Make the release public
+        shell: bash
+        run: gh release edit "$TAG" --draft=false
+
+      - name: Refresh the website's download section
+        shell: bash
+        # Releases made with the built-in token do not trigger other workflows, so this is started explicitly.
+        run: gh workflow run pages.yml --ref "$DEFAULT_BRANCH" || echo "::warning::Could not start pages.yml (is GitHub Pages set up?)"
+
+      - name: Remove the draft if anything above failed
+        if: ${{ failure() }}
+        shell: bash
+        run: |
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || echo none)" = "true" ]; then
+            gh release delete "$TAG" --yes
+            echo "::warning::Removed the unfinished draft release. The tag $TAG is still there."
+          fi
