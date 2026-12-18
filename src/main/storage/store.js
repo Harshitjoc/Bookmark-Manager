@@ -1,6 +1,7 @@
 'use strict';
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { readEnvelope, writeEnvelopeAtomic, readWithRecovery } = require('./atomicFile');
 
 const SCHEMA_VERSION = 1;
@@ -19,6 +20,10 @@ const DEFAULT_SETTINGS = Object.freeze({
   updateChecks: true,
   runInBackground: false, // keep the app (and its automatic tasks) running in the system tray when the window is closed
   startAtLogin: false,
+  deviceId: '',
+  deviceName: '',
+  syncFolderPath: '',
+  autoSyncHours: 0, // 0 = off; when set, merge snapshots from the sync folder on a schedule
 });
 const emptyBookmarks = () => ({ bookmarks: [], folders: [], tags: [], sources: {} });
 
@@ -66,6 +71,15 @@ class Store {
         // Future migrations go here, keyed on res.schemaVersion.
         this.cache[kind] = kind === 'settings' ? { ...DEFAULT_SETTINGS, ...res.data } : res.data;
       }
+    }
+    if (!this.cache.settings.deviceId) {
+      this.cache.settings = { ...this.cache.settings, deviceId: (crypto.randomUUID ? crypto.randomUUID() : crypto.randomBytes(16).toString('hex')) };
+      await writeEnvelopeAtomic(this._file('settings'), SCHEMA_VERSION, this.cache.settings);
+    }
+    if (!this.cache.settings.deviceName) {
+      const fallback = process.env.COMPUTERNAME || process.env.HOSTNAME || 'This device';
+      this.cache.settings = { ...this.cache.settings, deviceName: String(fallback).slice(0, 60) };
+      await writeEnvelopeAtomic(this._file('settings'), SCHEMA_VERSION, this.cache.settings);
     }
     return this.getStatus();
   }

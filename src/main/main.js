@@ -10,6 +10,7 @@ const { parseBookmarkFile } = require('./importFile');
 const lib = require('./library');
 const dups = require('./duplicates');
 const collections = require('./collections');
+const sync = require('./sync');
 const { HealthStore } = require('./health/healthStore');
 const { LinkMonitor } = require('./health/monitor');
 const { createChecker } = require('./health/linkChecker');
@@ -45,6 +46,9 @@ const SETTING_RULES = {
   runInBackground: (v) => typeof v === 'boolean',
   startAtLogin: (v) => typeof v === 'boolean',
   linkCheckAllowedHosts: (v) => Array.isArray(v) && v.length <= 50 && v.every((h) => typeof h === 'string' && HOST_NAME.test(h)),
+  deviceName: (v) => typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
+  syncFolderPath: (v) => typeof v === 'string' && v.length <= 500,
+  autoSyncHours: (v) => Number.isInteger(v) && v >= 0 && v <= 168,
 };
 
 let store; let health; let monitor; let scheduler; let updater;
@@ -296,6 +300,37 @@ function registerIpc() {
       return { data: res.data, result: res, write: changed > 0 };
     });
     return { createdFolders: out.createdFolders, moved: out.moved, tagged: out.tagged };
+  });
+
+  // Sync: local-first, no server. Uses a user-chosen folder (OneDrive/Dropbox/USB/etc.).
+  ipcMain.handle('sync:status', async () => {
+    const s = store.getSettings();
+    return { deviceId: s.deviceId, deviceName: s.deviceName || '', syncFolderPath: s.syncFolderPath || '', autoSyncHours: s.autoSyncHours || 0 };
+  });
+  ipcMain.handle('sync:pickFolder', async () => {
+    const r = await dialog.showOpenDialog(mainWindow, { title: 'Choose a sync folder', properties: ['openDirectory', 'createDirectory'] });
+    if (r.canceled || !r.filePaths[0]) return null;
+    const folder = r.filePaths[0];
+    await store.saveSettings({ ...store.getSettings(), syncFolderPath: folder });
+    return folder;
+  });
+  ipcMain.handle('sync:run', async () => {
+    const s = store.getSettings();
+    const folder = s.syncFolderPath;
+    if (!folder) throw new Error('Choose a sync folder first.');
+    const result = await store.updateBookmarks(async (data, ctx) => {
+      const r = await sync.syncFolder(data, s, folder);
+      const changed = r.added + r.updated;
+      if (changed > 0) await ctx.backup('pre-sync-merge');
+      return { data: r.data, result: r, write: changed > 0 };
+    });
+    // Always write local snapshot even if nothing merged (so other devices see this one).
+    if (result && result.wrote) { /* already written */ }
+    else {
+      const s2 = store.getSettings();
+      await sync.writeSnapshotToFolder(store.getBookmarks(), s2, s2.syncFolderPath);
+    }
+    return { folder: result.folder, exportedAt: result.exportedAt, snapshots: result.snapshots, added: result.added, updated: result.updated, devices: result.devices };
   });
 
   // Link health

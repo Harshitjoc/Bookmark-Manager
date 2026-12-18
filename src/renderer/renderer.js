@@ -210,10 +210,50 @@ async function runScan() {
   await guard(() => refreshAll());
 }
 
+function syncButton() {
+  return el('button', { type: 'button', class: '', disabled: state.syncing, onclick: runSync }, state.syncing ? 'Syncing\u2026' : 'Sync devices');
+}
+
+async function runSync() {
+  if (state.syncing) return;
+  state.syncing = true; say(''); render();
+  try {
+    const st = await guard(() => api.syncStatus());
+    if (!st) return;
+    if (!st.syncFolderPath) {
+      const picked = await guard(() => api.syncPickFolder());
+      if (!picked) { say('Choose a sync folder (OneDrive/Dropbox/USB) to sync devices.'); return; }
+    }
+    const r = await guard(() => api.syncRun());
+    if (r) say(`Sync complete. ${r.added} added, ${r.updated} updated from ${r.devices} other device(s). Snapshot: ${r.wrote}`);
+    await guard(() => refreshAll({ keepSelection: true }));
+  } finally {
+    state.syncing = false; render();
+  }
+}
+
+async function runAutoOrganize() {
+  if (state.organizing) return;
+  state.organizing = true; say(''); render();
+  try {
+    const preview = await guard(() => api.getCollections());
+    if (!preview) return;
+    const suggested = (preview.suggestions || []).length;
+    if (!suggested) { say('No new smart-collection suggestions (bookmarks may already be organized).'); return; }
+    const ok = confirm(`Organize ${suggested} bookmark(s) into smart collections (Tech, News, Podcasts, etc.)? Only unfiled bookmarks are moved. A backup is created first.`);
+    if (!ok) return;
+    const r = await guard(() => api.applyCollections({ onlyUnfiled: true, addTags: true }));
+    if (r) say(`Organized: ${r.moved} moved, ${r.tagged} tagged, ${r.createdFolders} folders created.`);
+    await guard(() => refreshAll({ keepSelection: true }));
+  } finally {
+    state.organizing = false; render();
+  }
+}
+
 function renderOverview() {
   const v = $('view-overview');
   const s = state.stats;
-  v.replaceChildren(el('header', { class: 'page-head' }, el('h2', { text: 'Overview' }), el('span', { class: 'muted grow', text: s.lastScanAt ? `Last scan ${fmtTime(s.lastScanAt)}` : 'Not scanned yet' }), scanButton(true)));
+  v.replaceChildren(el('header', { class: 'page-head' }, el('h2', { text: 'Overview' }), el('span', { class: 'muted grow', text: s.lastScanAt ? `Last scan ${fmtTime(s.lastScanAt)}` : 'Not scanned yet' }), el('button', { type: 'button', disabled: state.organizing, onclick: runAutoOrganize }, state.organizing ? 'Organizing\u2026' : 'Auto-organize'), syncButton(), scanButton(true)));
 
   if (!s.total) {
     v.append(el('div', { class: 'empty' },
