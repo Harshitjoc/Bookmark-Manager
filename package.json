@@ -44,7 +44,7 @@
     "set-repo": "node scripts/set-repo.js"
   },
   "dependencies": {
-    "electron-updater": "^6.0.0"
+    "electron-updater": "^6.8.12"
   },
   "devDependencies": {
     "electron": "^45.7.0",
@@ -98,5 +98,12 @@
         "repo": "REPO"
       }
     ]
+  },
+  "overrides": {
+    "tar": "8.1.9",
+    "semver": "7.8.6",
+    "minimatch": "11.0.18",
+    "@electron/asar": "4.3.4",
+    "glob": "15.0.8"
   }
 }
