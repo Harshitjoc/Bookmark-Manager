@@ -447,6 +447,15 @@ function buildScheduler() {
       // Rescan browsers only after the user has done a first scan themselves.
       { name: 'scan', enabled: () => S().autoScanHours > 0 && hasScanned(), everyMs: () => S().autoScanHours * 3600000, ...meta('lastAutoScan'), run: () => performScan() },
       { name: 'backup', enabled: () => S().autoBackup && S().autoBackupHours > 0, everyMs: () => S().autoBackupHours * 3600000, ...meta('lastAutoBackup'), run: () => store.createBackup('scheduled') },
+      { name: 'sync', enabled: () => (S().autoSyncHours || 0) > 0 && !!S().syncFolderPath, everyMs: () => (S().autoSyncHours || 24) * 3600000, ...meta('lastAutoSync'), run: async () => {
+        const s = S(); if (!s.syncFolderPath) return;
+        await store.updateBookmarks(async (data, ctx) => {
+          const r = await sync.syncFolder(data, s, s.syncFolderPath);
+          const changed = r.added + r.updated;
+          if (changed > 0) await ctx.backup('pre-sync-merge');
+          return { data: r.data, result: r, write: changed > 0 };
+        });
+      } },
       // Link checks contact websites, so they never run on their own unless the user turned them on.
       { name: 'links', enabled: () => S().autoLinkChecks && hasScanned(), everyMs: () => 3600000, ...meta('lastAutoLinkCheck'), run: () => (monitor.status().running ? null : monitor.run({ mode: 'due', trigger: 'auto', concurrency: 3 })) },
       { name: 'update', enabled: () => S().updateChecks && app.isPackaged, everyMs: () => 24 * 3600000, ...meta('lastUpdateCheck'), run: () => updater.check() },

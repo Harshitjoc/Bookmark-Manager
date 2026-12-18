@@ -77,13 +77,22 @@ function normalizeTags(tags) {
 function mergeUserFields(local, incoming) {
   // Non-destructive union: keep local user data, fill gaps from incoming, union tags.
   const tags = normalizeTags([...(local.tags || []), ...(incoming.tags || [])]);
+  const localT = Date.parse(local.updatedAt || 0) || 0;
+  const incT = Date.parse(incoming.updatedAt || 0) || 0;
+  const preferIncoming = incT > localT;
+  const pickText = (l, i) => {
+    if (preferIncoming) return (i || l || '');
+    if (incT < localT) return (l || i || '');
+    return (l || i || ''); // no timestamp winner: keep non-empty
+  };
   return {
     ...local,
-    title: local.title || incoming.title || '',
-    notes: local.notes || incoming.notes || '',
-    favorite: !!(local.favorite || incoming.favorite),
-    folderId: local.folderId || incoming.folderId || null,
+    title: pickText(local.title, incoming.title),
+    notes: pickText(local.notes, incoming.notes),
+    favorite: preferIncoming ? !!incoming.favorite : (incT < localT ? !!local.favorite : !!(local.favorite || incoming.favorite)),
+    folderId: preferIncoming ? (incoming.folderId || local.folderId || null) : (local.folderId || incoming.folderId || null),
     tags,
+    updatedAt: incT > localT ? incoming.updatedAt : (local.updatedAt || incoming.updatedAt || null),
     // keep removed if either side removed (safer than resurrecting unexpectedly)
     removed: !!(local.removed || incoming.removed),
     removedAt: local.removedAt || incoming.removedAt || null,

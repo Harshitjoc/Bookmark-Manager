@@ -265,7 +265,7 @@ function applyBulk(data, ids, op, value, nowIso = new Date().toISOString()) {
       // Soft removal keeps a marker so the next browser scan does not re-add it.
       b.removed = true; b.removedAt = nowIso; did = true;
     }
-    if (did) changed++;
+    if (did) { b.updatedAt = nowIso; changed++; }
   }
   return { data: next, changed };
 }

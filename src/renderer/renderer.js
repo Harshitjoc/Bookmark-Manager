@@ -645,6 +645,34 @@ function extensionSection() {
 
 // ---- Settings ------------------------------------------------------------
 
+async function renderSyncSettings(container) {
+  const st = await guard(() => api.syncStatus());
+  if (!st) return;
+  const nameInput = el('input', { type: 'text', value: st.deviceName || '', maxlength: '60', 'aria-label': 'Device name' });
+  const saveName = el('button', { type: 'button' }, 'Save name');
+  saveName.onclick = () => guard(async () => { await api.updateSettings({ deviceName: nameInput.value.trim() || 'This device' }); say('Device name saved.'); });
+  const folderLabel = el('span', { class: 'muted', text: st.syncFolderPath || 'No sync folder chosen' });
+  const pick = el('button', { type: 'button' }, 'Choose folder');
+  pick.onclick = () => guard(async () => { const f = await api.syncPickFolder(); if (f) { folderLabel.textContent = f; say('Sync folder set.'); } });
+  const syncNow = el('button', { type: 'button', class: 'primary' }, 'Sync now');
+  syncNow.onclick = () => runSync();
+  const auto = el('select', { 'aria-label': 'Auto sync' },
+    ...[[0,'Off'],[1,'Every hour'],[6,'Every 6 hours'],[24,'Every day']].map(([v,l]) => {
+      const o = el('option', { value: String(v) }, l); if (Number(v) === Number(st.autoSyncHours||0)) o.selected = true; return o;
+    }));
+  auto.onchange = () => guard(async () => { await api.updateSettings({ autoSyncHours: Number(auto.value) }); say('Auto-sync setting saved.'); });
+  const sec = el('section', {},
+    el('h3', { text: 'Sync across devices (local folder, no server)' }),
+    el('p', { class: 'muted', text: 'Use a folder you already sync (OneDrive, Dropbox, Google Drive, Syncthing, USB). Bookmark Manager writes a per-device snapshot and merges other devices\' snapshots. Nothing is sent to any server by this app.' }),
+    el('div', { class: 'settings-grid' },
+      el('span', { text: 'This device name' }), el('div', { class: 'inline' }, nameInput, saveName),
+      el('span', { text: 'Sync folder' }), el('div', { class: 'inline' }, folderLabel, pick, syncNow),
+      el('span', { text: 'Auto-sync' }), auto,
+      el('span', { text: 'Device ID' }), el('span', { class: 'muted mono', text: st.deviceId || '' })
+    ));
+  container.append(sec);
+}
+
 function renderSettings() {
   const v = $('view-settings');
   const s = state.settings;
@@ -717,6 +745,7 @@ function renderSettings() {
       el('div', { class: 'inline' },
         el('button', { type: 'button', onclick: () => guard(async () => { state.updates = await api.updateCheck(); render(); }) }, 'Check for updates'),
         up.state === 'downloaded' ? el('button', { type: 'button', class: 'primary', onclick: () => api.updateInstall() }, 'Restart to update') : null)));
+  renderSyncSettings(v);
 }
 
 // ---- Orchestration --------------------------------------------------------
