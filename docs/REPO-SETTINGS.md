@@ -5,7 +5,7 @@ These are settings on github.com that files in the repository cannot set. They m
 ## Description and website
 
 - **Description:** `Free, open source bookmark manager for Windows. One local library for Chrome, Edge and Firefox bookmarks, with duplicate detection and link checking. No account.`
-- **Website:** `https://OWNER.github.io/REPO/`
+- **Website:** `https://harshitjoc.github.io/Bookmark-Manager/`
 
 ## Topics
 
@@ -20,9 +20,9 @@ Settings > General > Social preview > upload `site/assets/social-preview.png` (1
 With the [GitHub CLI](https://cli.github.com/) signed in (`gh auth login`):
 
 ```
-gh repo edit OWNER/REPO \
+gh repo edit Harshitjoc/Bookmark-Manager \
   --description "Free, open source bookmark manager for Windows. One local library for Chrome, Edge and Firefox bookmarks, with duplicate detection and link checking. No account." \
-  --homepage "https://OWNER.github.io/REPO/" \
+  --homepage "https://harshitjoc.github.io/Bookmark-Manager/" \
   --add-topic bookmark-manager --add-topic bookmarks --add-topic electron --add-topic desktop-app \
   --add-topic windows --add-topic local-first --add-topic privacy --add-topic chrome --add-topic edge \
   --add-topic firefox --add-topic link-checker --add-topic duplicate-finder --add-topic native-messaging \

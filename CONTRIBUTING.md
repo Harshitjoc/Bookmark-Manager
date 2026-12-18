@@ -4,7 +4,7 @@ Thank you for helping. Bug reports, ideas, documentation fixes and code are all 
 
 ## Before you start
 
-- **Found a bug or have an idea?** [Open an issue](https://github.com/OWNER/REPO/issues/new/choose). For anything large, please discuss it first, so nobody spends a weekend on something that will not fit.
+- **Found a bug or have an idea?** [Open an issue](https://github.com/Harshitjoc/Bookmark-Manager/issues/new/choose). For anything large, please discuss it first, so nobody spends a weekend on something that will not fit.
 - **Security problem?** Do not open a public issue. See [SECURITY.md](SECURITY.md).
 
 ## Set up
@@ -12,7 +12,7 @@ Thank you for helping. Bug reports, ideas, documentation fixes and code are all 
 You need Windows (or any system for the tests), [Node.js](https://nodejs.org/) 22 or newer, and Git.
 
 ```
-git clone https://github.com/OWNER/REPO.git
+git clone https://github.com/Harshitjoc/Bookmark-Manager.git
 cd REPO
 npm install
 npm test
