@@ -26,6 +26,8 @@ contextBridge.exposeInMainWorld('api', {
   findDuplicates: call('dup:find'),
   mergeDuplicates: call('dup:merge'),
   dismissDuplicates: call('dup:dismiss'),
+  getCollections: call('collections:get'),
+  applyCollections: call('collections:apply'),
   healthRun: call('health:run'),
   healthCancel: call('health:cancel'),
   healthStatus: call('health:status'),

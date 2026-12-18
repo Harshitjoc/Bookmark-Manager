@@ -9,6 +9,7 @@ const { mergeScan } = require('./importer');
 const { parseBookmarkFile } = require('./importFile');
 const lib = require('./library');
 const dups = require('./duplicates');
+const collections = require('./collections');
 const { HealthStore } = require('./health/healthStore');
 const { LinkMonitor } = require('./health/monitor');
 const { createChecker } = require('./health/linkChecker');
@@ -278,6 +279,23 @@ function registerIpc() {
       return { data: d.data, result: d };
     });
     return true;
+  });
+
+  // Smart collections: local, deterministic categorization (no network). 
+  ipcMain.handle('collections:get', () => {
+    const items = lib.liveBookmarks ? lib.liveBookmarks(store.getBookmarks()) : store.getBookmarks().bookmarks.filter((b) => !b.removed);
+    return collections.suggestCollections(items);
+  });
+  ipcMain.handle('collections:apply', async (_e, req) => {
+    const r = obj(req);
+    const options = { onlyUnfiled: r.onlyUnfiled !== false, addTags: r.addTags !== false, limit: 50000 };
+    const out = await store.updateBookmarks(async (data, ctx) => {
+      await ctx.backup('pre-auto-organize');
+      const res = collections.applyCollections(data, options);
+      const changed = res.moved + res.tagged + res.createdFolders;
+      return { data: res.data, result: res, write: changed > 0 };
+    });
+    return { createdFolders: out.createdFolders, moved: out.moved, tagged: out.tagged };
   });
 
   // Link health
