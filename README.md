@@ -37,8 +37,9 @@ links have stopped working.
 
 ## Download and install
 
-Bookmark Manager is for **64-bit Windows 10 and 11** (developed and tested on Windows 11). Download from the
-[latest release](https://github.com/Harshitjoc/Bookmark-Manager/releases/latest).
+Bookmark Manager is for **64-bit Windows 10 and 11** (developed and tested on Windows 11).
+
+**[Download installer (v0.1.0, x64)](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.1.0/BookmarkManager-Setup-0.1.0-x64.exe)** &nbsp;?&nbsp; **[Portable zip (v0.1.0)](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.1.0/BookmarkManager-0.1.0-win-x64-portable.zip)** &nbsp;?&nbsp; [All releases](https://github.com/Harshitjoc/Bookmark-Manager/releases) &nbsp;?&nbsp; [Checksums](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.1.0/SHA256SUMS.txt)
 
 | Platform | Format | File | Notes |
 | --- | --- | --- | --- |
@@ -101,7 +102,7 @@ You need [Node.js](https://nodejs.org/) 22 or newer and Git.
 
 ```
 git clone https://github.com/Harshitjoc/Bookmark-Manager.git
-cd REPO
+cd Bookmark-Manager
 npm install
 npm start
 ```

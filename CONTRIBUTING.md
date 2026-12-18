@@ -13,7 +13,7 @@ You need Windows (or any system for the tests), [Node.js](https://nodejs.org/) 2
 
 ```
 git clone https://github.com/Harshitjoc/Bookmark-Manager.git
-cd REPO
+cd Bookmark-Manager
 npm install
 npm test
 npm start
