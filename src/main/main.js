@@ -49,6 +49,7 @@ const SETTING_RULES = {
   deviceName: (v) => typeof v === 'string' && v.trim().length > 0 && v.length <= 60,
   syncFolderPath: (v) => typeof v === 'string' && v.length <= 500,
   autoSyncHours: (v) => Number.isInteger(v) && v >= 0 && v <= 168,
+  syncPassphrase: (v) => typeof v === 'string' && v.length <= 200,
 };
 
 let store; let health; let monitor; let scheduler; let updater;
@@ -305,7 +306,7 @@ function registerIpc() {
   // Sync: local-first, no server. Uses a user-chosen folder (OneDrive/Dropbox/USB/etc.).
   ipcMain.handle('sync:status', async () => {
     const s = store.getSettings();
-    return { deviceId: s.deviceId, deviceName: s.deviceName || '', syncFolderPath: s.syncFolderPath || '', autoSyncHours: s.autoSyncHours || 0 };
+    return { deviceId: s.deviceId, deviceName: s.deviceName || '', syncFolderPath: s.syncFolderPath || '', autoSyncHours: s.autoSyncHours || 0, syncPassphrase: s.syncPassphrase || '' };
   });
   ipcMain.handle('sync:pickFolder', async () => {
     const r = await dialog.showOpenDialog(mainWindow, { title: 'Choose a sync folder', properties: ['openDirectory', 'createDirectory'] });

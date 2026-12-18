@@ -74,6 +74,7 @@ function toDto(b, health) {
     favorite: !!b.favorite, notes: b.notes || '', folderId: b.folderId || null,
     missingAtSource: !!b.missingAtSource, addedAt: b.addedAt || null, firstSeenAt: b.firstSeenAt || null,
     mergedFrom: b.mergedFrom || [], removed: !!b.removed, removedAt: b.removedAt || null, mergedInto: b.mergedInto || null,
+    originDeviceId: b.originDeviceId || null, deviceIds: Array.isArray(b.deviceIds) ? b.deviceIds : [], updatedAt: b.updatedAt || null,
     health: h ? { status: effStatus(h), rawStatus: h.status, canAcknowledge: NEEDS_CHECK.has(h.status) && !isAcked(h), label: LABELS[effStatus(h)], reason: h.reason, httpStatus: h.httpStatus, checkedAt: h.checkedAt, finalUrl: h.finalUrl, redirectKind: h.redirectKind, history: h.history || [] } : null,
   };
 }

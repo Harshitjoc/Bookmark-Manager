@@ -64,3 +64,23 @@ test('syncFolder writes local snapshot and merges remote snapshots', async () =>
     await fs.rm(dir, { recursive: true, force: true });
   }
 });
+
+
+test('syncFolder encrypts snapshots when passphrase is set', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'bm-sync-enc-'));
+  try {
+    const localData = { bookmarks: [{ id: 'l1', sourceKey: 'lk', url: 'https://local.com', title: 'Local', tags: [] }], folders: [], sources: {} };
+    const r = await syncFolder(localData, { deviceId: 'dev-a', deviceName: 'Laptop', syncPassphrase: 'secret123' }, dir);
+    assert.equal(r.added, 0);
+    const raw = JSON.parse(await fs.readFile(path.join(dir, 'bookmark-sync-dev-a.json'), 'utf8'));
+    assert.equal(raw.kind, 'bookmark-manager-sync-snapshot-encrypted');
+    // wrong/no passphrase cannot read it
+    const snaps = await readSnapshotsFromFolder(dir, { syncPassphrase: '' });
+    assert.equal(snaps.length, 0);
+    const snaps2 = await readSnapshotsFromFolder(dir, { syncPassphrase: 'secret123' });
+    assert.equal(snaps2.length, 1);
+    assert.equal(snaps2[0].snapshot.data.bookmarks[0].url, 'https://local.com');
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});

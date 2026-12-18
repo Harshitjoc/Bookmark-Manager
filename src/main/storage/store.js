@@ -24,6 +24,7 @@ const DEFAULT_SETTINGS = Object.freeze({
   deviceName: '',
   syncFolderPath: '',
   autoSyncHours: 0, // 0 = off; when set, merge snapshots from the sync folder on a schedule
+  syncPassphrase: '',
 });
 const emptyBookmarks = () => ({ bookmarks: [], folders: [], tags: [], sources: {} });
 

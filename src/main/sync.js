@@ -1,6 +1,7 @@
 'use strict';
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const crypto = require('node:crypto');
 
 const SNAPSHOT_PREFIX = 'bookmark-sync-';
 const SNAPSHOT_EXT = '.json';
@@ -29,18 +30,39 @@ function buildSnapshot(data, settings) {
   };
 }
 
+function encryptSnapshot(snapshot, passphrase) {
+  const salt = crypto.randomBytes(16);
+  const key = crypto.scryptSync(String(passphrase), salt, 32);
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const plaintext = Buffer.from(JSON.stringify(snapshot), 'utf8');
+  const enc = Buffer.concat([cipher.update(plaintext), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return { kind: 'bookmark-manager-sync-snapshot-encrypted', v: 1, salt: salt.toString('base64'), iv: iv.toString('base64'), tag: tag.toString('base64'), data: enc.toString('base64') };
+}
+
+function decryptSnapshot(envelope, passphrase) {
+  const key = crypto.scryptSync(String(passphrase), Buffer.from(envelope.salt, 'base64'), 32);
+  const decipher = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(envelope.iv, 'base64'));
+  decipher.setAuthTag(Buffer.from(envelope.tag, 'base64'));
+  const dec = Buffer.concat([decipher.update(Buffer.from(envelope.data, 'base64')), decipher.final()]);
+  return JSON.parse(dec.toString('utf8'));
+}
+
 async function writeSnapshotToFolder(data, settings, folderPath) {
   if (!folderPath) throw new Error('Choose a sync folder first.');
   await fs.mkdir(folderPath, { recursive: true });
   const snapshot = buildSnapshot(data, settings);
+  const pass = settings && settings.syncPassphrase ? String(settings.syncPassphrase) : '';
+  const payload = pass ? encryptSnapshot(snapshot, pass) : snapshot;
   const file = path.join(folderPath, snapshotFileName(settings.deviceId));
   const tmp = file + '.tmp';
-  await fs.writeFile(tmp, JSON.stringify(snapshot, null, 2), 'utf8');
+  await fs.writeFile(tmp, JSON.stringify(payload, null, 2), 'utf8');
   await fs.rename(tmp, file);
-  return { file, exportedAt: snapshot.exportedAt, deviceId: settings.deviceId };
+  return { file, exportedAt: snapshot.exportedAt, deviceId: settings.deviceId, encrypted: !!pass };
 }
 
-async function readSnapshotsFromFolder(folderPath) {
+async function readSnapshotsFromFolder(folderPath, settings = {}) {
   if (!folderPath) return [];
   let entries;
   try { entries = await fs.readdir(folderPath, { withFileTypes: true }); }
@@ -53,8 +75,14 @@ async function readSnapshotsFromFolder(folderPath) {
     const full = path.join(folderPath, e.name);
     try {
       const raw = JSON.parse(await fs.readFile(full, 'utf8'));
-      if (!raw || raw.kind !== 'bookmark-manager-sync-snapshot' || !raw.deviceId || !raw.data) continue;
-      out.push({ file: full, snapshot: raw });
+      let snap = raw;
+      if (raw && raw.kind === 'bookmark-manager-sync-snapshot-encrypted') {
+        const pass = settings && settings.syncPassphrase ? String(settings.syncPassphrase) : '';
+        if (!pass) continue; // can't decrypt without passphrase
+        snap = decryptSnapshot(raw, pass);
+      }
+      if (!snap || snap.kind !== 'bookmark-manager-sync-snapshot' || !snap.deviceId || !snap.data) continue;
+      out.push({ file: full, snapshot: snap });
     } catch { /* ignore bad/partial files */ }
   }
   return out;
@@ -170,7 +198,7 @@ async function syncFolder(data, settings, folderPath) {
   if (!folder) throw new Error('Choose a sync folder first.');
   // Publish our snapshot first so other devices can see it, then merge theirs.
   await writeSnapshotToFolder(data, settings, folder);
-  const snapshots = await readSnapshotsFromFolder(folder);
+  const snapshots = await readSnapshotsFromFolder(folder, settings);
   let cur = data;
   let added = 0; let updated = 0; let devices = 0;
   for (const { snapshot } of snapshots) {

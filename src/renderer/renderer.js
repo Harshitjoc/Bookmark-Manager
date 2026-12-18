@@ -469,6 +469,8 @@ function renderDetails() {
     field('Folder in the browser', it.path.join(' / ') || 'Top level'),
     field('Added in the browser', fmtDate(it.addedAt) || 'Unknown'),
     field('First imported here', fmtDate(it.firstSeenAt) || 'Unknown'),
+    it.updatedAt ? field('Last updated', fmtDate(it.updatedAt) || 'Unknown') : null,
+    (it.deviceIds && it.deviceIds.length) ? field('Seen on devices', it.deviceIds.join(', ')) : (it.originDeviceId ? field('Origin device', it.originDeviceId) : null),
   ].filter(Boolean)); // replaceChildren would print a literal "null"
 }
 
@@ -668,6 +670,7 @@ async function renderSyncSettings(container) {
       el('span', { text: 'This device name' }), el('div', { class: 'inline' }, nameInput, saveName),
       el('span', { text: 'Sync folder' }), el('div', { class: 'inline' }, folderLabel, pick, syncNow),
       el('span', { text: 'Auto-sync' }), auto,
+      el('span', { text: 'Sync passphrase (optional)' }), (() => { const p = el('input', { type: 'password', value: st.syncPassphrase || '', maxlength: '200', 'aria-label': 'Sync passphrase' }); const b = el('button', { type: 'button' }, 'Save'); b.onclick = () => guard(async () => { await api.updateSettings({ syncPassphrase: p.value }); say(p.value ? 'Sync passphrase saved (snapshots will be encrypted).' : 'Sync passphrase cleared.'); }); return el('div', { class: 'inline' }, p, b); })(),
       el('span', { text: 'Device ID' }), el('span', { class: 'muted mono', text: st.deviceId || '' })
     ));
   container.append(sec);
