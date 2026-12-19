@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Bookmark Manager Companion",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Save pages to your local Bookmark Manager and keep it up to date. Works only with the desktop app on this computer.",
   "minimum_chrome_version": "110",
   "permissions": [

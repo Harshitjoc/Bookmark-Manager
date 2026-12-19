@@ -103,8 +103,8 @@ test('popup: connected, shows the page, saves it with tags', async () => {
   assert.equal(els.title.textContent, 'A page');
   els.tags.value = ' read , later ,, ';
   await els.save._l.click(); await tick();
-  assert.deepEqual(JSON.parse(JSON.stringify(fake.sent.at(-1).msg)), { type: 'save', url: 'https://page.example/a?x=1', title: 'A page', tags: ['read', 'later'] });
-  assert.equal(els.result.textContent, 'Saved.');
+  assert.deepEqual(JSON.parse(JSON.stringify(fake.sent.at(-1).msg)), { type: 'save', url: 'https://page.example/a?x=1', title: 'A page', tags: ['read', 'later'], notes: '', favorite: false });
+  assert.equal(els.result.textContent, 'Saved to your library.');
 });
 
 test('popup: says so when the app is closed, and when the host is not set up', async () => {
@@ -134,6 +134,6 @@ test('popup: refuses non-web pages, and shows errors from the host without losin
   const els = runPopup(fake); await tick();
   await els.save._l.click(); await tick();
   assert.match(els.result.textContent, /inbox-full/);
-  assert.equal(els.result.className, 'bad');
+  assert.equal(els.result.className, 'result bad');
   assert.equal(els.save.disabled, false);
 });

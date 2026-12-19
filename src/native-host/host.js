@@ -21,6 +21,7 @@ const MAX_URL = 8192;
 const MAX_TITLE = 1000;
 const MAX_TAGS = 20;
 const MAX_TAG = 40;
+const MAX_NOTES = 5000;
 const MAX_INBOX_FILES = 500;
 const HINT_MIN_GAP_MS = 2000;
 const IDLE_EXIT_MS = 30000;
@@ -68,7 +69,9 @@ function validateSave(m) {
       if (c && !tags.some((x) => x.toLowerCase() === c.toLowerCase())) tags.push(c);
     }
   }
-  return { ok: true, item: { url: u.href, title: cleanText(m.title, MAX_TITLE), tags } };
+  const notes = cleanText(m.notes, MAX_NOTES);
+  const favorite = m.favorite === true;
+  return { ok: true, item: { url: u.href, title: cleanText(m.title, MAX_TITLE), tags, notes, favorite } };
 }
 
 function inboxDir(cfg) { return path.join(cfg.dataDir, 'inbox'); }

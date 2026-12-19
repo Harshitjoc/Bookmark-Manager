@@ -22,7 +22,9 @@ function validateSaved(j) {
     if (c && !tags.some((x) => x.toLowerCase() === c.toLowerCase())) tags.push(c);
   }
   const at = typeof j.at === 'string' && !Number.isNaN(Date.parse(j.at)) ? new Date(j.at).toISOString() : null;
-  return { url: u.href, title: clean(j.title, 1000), tags, at };
+  const notes = clean(j.notes, 5000);
+  const favorite = j.favorite === true;
+  return { url: u.href, title: clean(j.title, 1000), tags, at, notes, favorite };
 }
 
 /** Reads the inbox without changing it. `handled` lists every file that can be deleted once the saves are stored. */
@@ -59,7 +61,7 @@ function applySaves(data, items, nowIso) {
       const rec = {
         id: bookmarkId(key), sourceKey: key, source: SAVED.sourceKey, browser: SAVED.browser, profile: SAVED.profile, storage: SAVED.storage,
         profileName: SAVED.profileName, url: it.url, title: it.title, sourcePath: [SAVED.profileName], addedAt: it.at || nowIso,
-        firstSeenAt: nowIso, lastSeenAt: nowIso, missingAtSource: false, missingSince: null, favorite: false, tags: it.tags, notes: '',
+        firstSeenAt: nowIso, lastSeenAt: nowIso, missingAtSource: false, missingSince: null, favorite: !!it.favorite, tags: it.tags, notes: it.notes || '',
       };
       next.bookmarks.push(rec);
       byKey.set(key, rec);
@@ -69,6 +71,8 @@ function applySaves(data, items, nowIso) {
     if (it.title) cur.title = it.title;
     cur.tags = [...(cur.tags || [])];
     for (const t of it.tags) if (cur.tags.length < 20 && !cur.tags.some((x) => x.toLowerCase() === t.toLowerCase())) cur.tags.push(t);
+    if (it.notes && !cur.notes) cur.notes = it.notes;
+    if (it.favorite) cur.favorite = true;
     if (cur.removed) { cur.removed = false; delete cur.removedAt; delete cur.mergedInto; }
     cur.lastSeenAt = nowIso;
     updated++;

@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 (() => {
   const HOST = 'com.bookmarkmanager.host';
   const $ = (id) => document.getElementById(id);
@@ -13,7 +13,7 @@
   }
   function friendly(err) {
     const m = String((err && err.message) || err);
-    if (/not found|no such native application/i.test(m)) return 'Not set up yet. Open Bookmark Manager, go to Settings, and choose \u201cSet up browser extension\u201d.';
+    if (/not found|no such native application/i.test(m)) return 'Not set up yet. Open Bookmark Manager, go to Settings, and choose "Set up browser extension".';
     if (/forbidden/i.test(m)) return 'This extension is not allowed to talk to Bookmark Manager. Run the setup again from the app.';
     if (/exited|communicating/i.test(m)) return 'Bookmark Manager could not be reached. Run the setup again from the app.';
     return m;
@@ -37,15 +37,18 @@
 
     $('save').addEventListener('click', async () => {
       $('save').disabled = true;
-      $('result').className = '';
+      $('result').className = 'result';
       $('result').textContent = '';
       const tags = $('tags').value.split(',').map((t) => t.trim()).filter(Boolean).slice(0, 20);
+      const notes = ($('notes') ? $('notes').value : '').trim().slice(0, 500);
+      const favorite = !!($('favorite') && $('favorite').checked);
       try {
-        const r = await send({ type: 'save', url: tab.url, title: tab.title || '', tags });
+        const r = await send({ type: 'save', url: tab.url, title: tab.title || '', tags, notes, favorite });
         if (!r || !r.ok) throw new Error(r && r.error ? `Could not save (${r.error}).` : 'Could not save.');
-        $('result').textContent = r.appRunning ? 'Saved.' : 'Saved. It will appear when Bookmark Manager opens.';
+        $('result').className = 'result good';
+        $('result').textContent = r.appRunning ? 'Saved to your library.' : 'Saved. It will appear when Bookmark Manager opens.';
       } catch (e) {
-        $('result').className = 'bad';
+        $('result').className = 'result bad';
         $('result').textContent = friendly(e);
         $('save').disabled = false;
       }
