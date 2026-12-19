@@ -32,14 +32,16 @@ links have stopped working.
 - **Private by design.** No account, no server, no analytics. The app window cannot reach the internet. It contacts the internet only to check the links you bookmarked and to look for updates, and both can be turned off.
 - **Safe with your data.** Crash-safe saving with checksums, automatic backups, restore, and removed bookmarks that can be brought back.
 - **Import and export.** Export as an HTML file any browser can import, or JSON. Import an HTML or JSON bookmarks file from any browser.
-- **Runs quietly (optional).** Scheduled rescans and backups, from the system tray.
-- **Browser extension (beta).** A Save button for Chrome, Edge and Firefox, and near-instant sync. See [docs/EXTENSION.md](docs/EXTENSION.md).
+- **Smart collections (local).** One-click auto-organize suggests collections like Development, News, Podcasts, Video, Learning, and Shopping from the page domain/title/path ? runs locally, no data leaves your computer.
+- **Cross-device sync (no server).** Sync through a folder you already use (OneDrive/Dropbox/Google Drive/Syncthing/USB). Each device writes a snapshot and merges others non-destructively, with device identity and optional passphrase-encrypted snapshots.
+- **Runs quietly (optional).** Scheduled rescans, backups, and syncs, from the system tray.
+- **Browser extension (beta).** Save the current page from Chrome, Edge or Firefox with tags, notes, and favorite ? and near-instant browser-change sync. See [docs/EXTENSION.md](docs/EXTENSION.md).
 
 ## Download and install
 
 Bookmark Manager is for **64-bit Windows 10 and 11** (developed and tested on Windows 11).
 
-**[Download installer (v0.3.0, x64)](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.3.0/BookmarkManager-Setup-0.3.0-x64.exe)** &nbsp;?&nbsp; **[Portable zip (v0.3.0)](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.3.0/BookmarkManager-0.3.0-win-x64-portable.zip)** &nbsp;?&nbsp; [All releases](https://github.com/Harshitjoc/Bookmark-Manager/releases) &nbsp;?&nbsp; [Checksums](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.3.0/SHA256SUMS.txt)
+**[Download installer (v0.3.1, x64)](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.3.1/BookmarkManager-Setup-0.3.1-x64.exe)** &nbsp;?&nbsp; **[Portable zip (v0.3.1)](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.3.1/BookmarkManager-0.3.1-win-x64-portable.zip)** &nbsp;?&nbsp; [All releases](https://github.com/Harshitjoc/Bookmark-Manager/releases) &nbsp;?&nbsp; [Checksums](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.3.1/SHA256SUMS.txt)
 
 | Platform | Format | File | Notes |
 | --- | --- | --- | --- |
@@ -48,7 +50,7 @@ Bookmark Manager is for **64-bit Windows 10 and 11** (developed and tested on Wi
 | All | Checksums | `SHA256SUMS.txt` | To verify a download. |
 | macOS, Linux, Windows on ARM | | | Not built. The app is Windows-only today. |
 
-Replace `<version>` with the release number. Pre-releases (a version with a hyphen, such as `0.3.0-beta.1`) are marked as pre-releases on the releases page; use the stable release unless you want to help test.
+Replace `<version>` with the release number. Pre-releases (a version with a hyphen, such as `0.3.1-beta.1`) are marked as pre-releases on the releases page; use the stable release unless you want to help test.
 
 **The installer is not code-signed yet**, so Windows SmartScreen may show "Windows protected your PC". Verify the checksum, then choose **More info**, then **Run anyway**:
 
@@ -78,6 +80,8 @@ The value must match the line for that file in `SHA256SUMS.txt`. More detail: th
 - *Find dead links:* **Link health** > **Check all links**, then open **Broken** and **Domain unavailable**.
 - *Move to another browser:* **Settings** > **Export as HTML**, then import the file in that browser.
 - *A site blocks the checker:* open the link in your browser, and if it works choose **I checked it, it works** in the details panel.
+- *Sort a messy collection:* on **Overview**, choose **Auto-organize** to sort unfiled bookmarks into smart collections (Tech, News, Podcasts, etc.) locally.
+- *Use bookmarks on two PCs:* set the same sync folder (OneDrive/Dropbox/USB) on each device and choose **Sync devices**. No account, no server.
 
 ### Configuration
 
@@ -92,6 +96,7 @@ Everything is in **Settings and backups**:
 | Keep running in the system tray / start with Windows | Off |
 | Check for app updates | On |
 | Private addresses to allow for link checks | None |
+| Sync across devices (local folder) | Off (choose a sync folder) |
 
 Settings also shows where your data is stored (a folder inside your Windows user profile), and lets you restore a backup.
 Uninstalling keeps that folder.

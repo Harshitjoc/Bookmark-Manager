@@ -106,13 +106,15 @@ function treeNode(node, depth) {
   const active = sameFilter(node.filter);
   const btn = el('button', {
     class: 'tree-btn' + (active ? ' active' : ''), type: 'button', 'aria-current': active ? 'true' : null,
-    onclick: (e) => { e.preventDefault(); selectFilter(node.filter, node.title); },
+    onclick: (e) => { e.preventDefault(); if (e.stopPropagation) e.stopPropagation(); selectFilter(node.filter, node.title); },
   }, el('span', { class: 'label', text: node.label, title: node.label }), el('span', { class: 'count', text: node.count.toLocaleString() }));
-  if (!node.children.length) return el('div', {}, btn);
+  if (!node.children.length) return el('div', { class: 'tree-leaf' }, btn);
   const key = JSON.stringify(node.filter);
   const hasActive = (n) => sameFilter(n.filter) || n.children.some(hasActive);
   const open = state.open.has(key) ? state.open.get(key) : depth === 0 || hasActive(node);
-  const d = el('details', { class: 'tree-branch', open }, el('summary', {}, btn), node.children.map((c) => treeNode(c, depth + 1)));
+  const caret = el('span', { class: 'tree-caret', 'aria-hidden': 'true' });
+  const sum = el('summary', { class: 'tree-sum' }, caret, btn);
+  const d = el('details', { class: 'tree-branch', open }, sum, el('div', { class: 'tree-children' }, node.children.map((c) => treeNode(c, depth + 1))));
   d.addEventListener('toggle', () => state.open.set(key, d.open));
   return d;
 }
