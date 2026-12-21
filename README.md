@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 <img src="site/assets/og-image.png" alt="Bookmark Manager: one local library for the bookmarks in every browser, shown as index cards stamped Moved and Missing." width="720">
 
@@ -35,7 +35,7 @@ links have stopped working.
 - **Smart collections (local).** One-click auto-organize suggests collections like Development, News, Podcasts, Video, Learning, and Shopping from the page domain/title/path ? runs locally, no data leaves your computer.
 - **Cross-device sync (no server).** Sync through a folder you already use (OneDrive/Dropbox/Google Drive/Syncthing/USB). Each device writes a snapshot and merges others non-destructively, with device identity and optional passphrase-encrypted snapshots.
 - **Runs quietly (optional).** Scheduled rescans, backups, and syncs, from the system tray.
-- **Browser extension (beta).** Save the current page from Chrome, Edge or Firefox with tags, notes, and favorite ? and near-instant browser-change sync. See [docs/EXTENSION.md](docs/EXTENSION.md).
+- **Browser extension (beta).** A dashboard to search, filter, sort, and open your browser bookmarks (favorites, recent/visited, categories, pagination) plus save the current page to the desktop app with tags, notes, and favorite. Near-instant browser-change sync. See [docs/EXTENSION.md](docs/EXTENSION.md).
 
 ## Download and install
 
@@ -176,3 +176,4 @@ Almost. One click in the app connects it to your browsers, but browsers do not l
 ## License
 
 [MIT](LICENSE). Copyright (c) 2026 Bookmark Manager contributors.
+
