@@ -1,6 +1,6 @@
 {
   "name": "bookmark-manager",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Local-first bookmark manager for Windows: one searchable library for the bookmarks in every browser, with duplicate detection and link checking.",
   "keywords": [
     "bookmark-manager",

@@ -41,7 +41,7 @@ links have stopped working.
 
 Bookmark Manager is for **64-bit Windows 10 and 11** (developed and tested on Windows 11).
 
-**[Download installer (v0.3.1, x64)](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.3.1/BookmarkManager-Setup-0.3.1-x64.exe)** &nbsp;?&nbsp; **[Portable zip (v0.3.1)](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.3.1/BookmarkManager-0.3.1-win-x64-portable.zip)** &nbsp;?&nbsp; [All releases](https://github.com/Harshitjoc/Bookmark-Manager/releases) &nbsp;?&nbsp; [Checksums](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.3.1/SHA256SUMS.txt)
+**[Download installer (v0.3.2, x64)](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.3.2/BookmarkManager-Setup-0.3.2-x64.exe)** &nbsp;?&nbsp; **[Portable zip (v0.3.2)](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.3.2/BookmarkManager-0.3.2-win-x64-portable.zip)** &nbsp;?&nbsp; [All releases](https://github.com/Harshitjoc/Bookmark-Manager/releases) &nbsp;?&nbsp; [Checksums](https://github.com/Harshitjoc/Bookmark-Manager/releases/download/v0.3.2/SHA256SUMS.txt)
 
 | Platform | Format | File | Notes |
 | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ Bookmark Manager is for **64-bit Windows 10 and 11** (developed and tested on Wi
 | All | Checksums | `SHA256SUMS.txt` | To verify a download. |
 | macOS, Linux, Windows on ARM | | | Not built. The app is Windows-only today. |
 
-Replace `<version>` with the release number. Pre-releases (a version with a hyphen, such as `0.3.1-beta.1`) are marked as pre-releases on the releases page; use the stable release unless you want to help test.
+Replace `<version>` with the release number. Pre-releases (a version with a hyphen, such as `0.3.2-beta.1`) are marked as pre-releases on the releases page; use the stable release unless you want to help test.
 
 **The installer is not code-signed yet**, so Windows SmartScreen may show "Windows protected your PC". Verify the checksum, then choose **More info**, then **Run anyway**:
 
